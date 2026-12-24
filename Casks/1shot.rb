@@ -1,8 +1,8 @@
 cask "1shot" do
-  version "0.11.0"
-  sha256 "e7bd8c9772f504ceaa497225b343eadcaf8862b6e79f7b888fe47a99415e35ae"
+  version "0.12.0"
+  sha256 "809518956b155990747e2555ee9cf9424cd9877d955cb9622720a4f9923945b1"
 
-  url "https://github.com/itdar/1shot-dist/releases/download/v0.11.0/1shot-#{version}.zip"
+  url "https://github.com/itdar/1shot-dist/releases/download/v0.12.0/1shot-#{version}.zip"
   name "1shot"
   desc "Types stored logins into the focused field without exposing them to agents"
   homepage "https://github.com/itdar/1shot-dist"
