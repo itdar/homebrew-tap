@@ -1,8 +1,8 @@
 cask "1shot" do
-  version "0.8.21"
-  sha256 "49404877080804192781686727325b12fd9142349e100d94516238febd2835d3"
+  version "0.11.0"
+  sha256 "e7bd8c9772f504ceaa497225b343eadcaf8862b6e79f7b888fe47a99415e35ae"
 
-  url "https://github.com/itdar/1shot-dist/releases/download/v0.8.21/1shot-#{version}.zip"
+  url "https://github.com/itdar/1shot-dist/releases/download/v0.11.0/1shot-#{version}.zip"
   name "1shot"
   desc "Types stored logins into the focused field without exposing them to agents"
   homepage "https://github.com/itdar/1shot-dist"
@@ -26,11 +26,15 @@ cask "1shot" do
 
   uninstall signal: [["TERM", "dev.gino.1shot.app"]]
 
-  zap trash: "~/.config/1shot"
+  zap trash: [
+    "~/.config/1shot",
+    "~/Library/Logs/1shot",
+    "~/Library/Preferences/dev.gino.1shot.app.plist",
+  ]
 
   caveats <<~EOS
-    Give Accessibility permission to the app that runs `1shot fill`
-    (Terminal, iTerm, or your agent host):
+    Give Accessibility permission to 1shot, to 1shot-cli, and to the app
+    that runs `1shot fill` (Terminal, iTerm, or your agent host):
       System Settings > Privacy & Security > Accessibility
 
     Passwords are in the 1shot-only keychain group. Uninstalling does not
